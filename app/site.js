@@ -1,4 +1,4 @@
-import { LashFan, LashMark } from './decor';
+import { LashMark } from './decor';
 export const INSTAGRAM = 'https://www.instagram.com/bonitalashes.xo/';
 
 export function Nav() {
@@ -17,7 +17,7 @@ export function Nav() {
 export function Footer({ whatsapp }) {
   return (
     <footer className="wrap foot">
-      <b className="foot-brand"><LashFan />Bonita Lashes</b>
+      <b className="foot-brand"><LashMark />Bonita Lashes</b>
       <span>Qualified eyelash technician · HA1, Harrow, London · Out of hours appointments available</span>
       <span className="foot-links">
         <a href={INSTAGRAM}>@bonitalashes.xo</a>

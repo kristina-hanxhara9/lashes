@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { installMock, currentCategories, getSettings } from './mock.js';
 import Booking from '../app/booking.js';
 import WhatsApp from '../app/whatsapp.js';
-import { Wand, Tweezers, LashFan, LashMark } from '../app/decor.js';
+import { Wand, Tweezers, LashMark } from '../app/decor.js';
 import Admin from '../app/admin/admin.js';
 
 installMock();
@@ -59,7 +59,7 @@ function Home() {
         </div>
       </main>
       <Booking key={v} categories={cats} deposit={getSettings().depositPence} />
-      <footer className="wrap foot"><b className="foot-brand"><LashFan />Bonita Lashes</b><span>Qualified eyelash technician · HA1, Harrow, London · Out of hours appointments available</span><span className="foot-links"><a href={IG}>@bonitalashes.xo</a>{getSettings().whatsapp ? <a href={`https://wa.me/${getSettings().whatsapp}`}>WhatsApp</a> : null}</span></footer>
+      <footer className="wrap foot"><b className="foot-brand"><LashMark />Bonita Lashes</b><span>Qualified eyelash technician · HA1, Harrow, London · Out of hours appointments available</span><span className="foot-links"><a href={IG}>@bonitalashes.xo</a>{getSettings().whatsapp ? <a href={`https://wa.me/${getSettings().whatsapp}`}>WhatsApp</a> : null}</span></footer>
       <WhatsApp number={getSettings().whatsapp} />
     </>
   );

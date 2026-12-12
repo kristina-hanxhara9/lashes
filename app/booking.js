@@ -215,9 +215,9 @@ export default function Booking({ categories, deposit }) {
                   <div className="step">
                     <h4>Your details</h4>
                     <div className="fields">
-                      <label className="field">Full name <span className="req">required</span><input id="bk-name" autoComplete="name" value={form.name} onChange={setField('name')} required aria-required="true" aria-invalid={tried && !!problems.name} aria-describedby="err-name" />{show('name')}</label>
-                      <label className="field">Phone <span className="req">required</span><input id="bk-phone" type="tel" autoComplete="tel" value={form.phone} onChange={setField('phone')} required aria-required="true" aria-invalid={tried && !!problems.phone} aria-describedby="err-phone" />{show('phone')}</label>
-                      <label className="field full">Email <span className="req">required</span><input id="bk-email" type="email" autoComplete="email" value={form.email} onChange={setField('email')} required aria-required="true" aria-invalid={tried && !!problems.email} aria-describedby="err-email" />{show('email')}</label>
+                      <label className="field">Full name<input id="bk-name" autoComplete="name" value={form.name} onChange={setField('name')} required aria-required="true" aria-invalid={tried && !!problems.name} aria-describedby="err-name" />{show('name')}</label>
+                      <label className="field">Phone<input id="bk-phone" type="tel" autoComplete="tel" value={form.phone} onChange={setField('phone')} required aria-required="true" aria-invalid={tried && !!problems.phone} aria-describedby="err-phone" />{show('phone')}</label>
+                      <label className="field full">Email<input id="bk-email" type="email" autoComplete="email" value={form.email} onChange={setField('email')} required aria-required="true" aria-invalid={tried && !!problems.email} aria-describedby="err-email" />{show('email')}</label>
                       <label className="field full">Anything we should know (optional)<textarea id="bk-notes" value={form.notes} onChange={setField('notes')} maxLength={500} placeholder="Allergies, sensitive eyes, first time with extensions" /></label>
                     </div>
                     {svc.policy && (
