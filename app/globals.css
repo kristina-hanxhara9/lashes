@@ -212,9 +212,10 @@ footer.foot b.foot-brand{gap:0;font:500 12px 'DM Sans',sans-serif;letter-spacing
 main.hero{overflow-x:clip}
 /* set drawings: lashes sway softly one after another, and flutter on the chosen set */
 /* set icons rest as an open eye with lashes up, then close and open, like the WhatsApp lash */
-.la-eye{transform-box:view-box;transform-origin:60px 59px;transform:translateY(14px) scaleY(-1);animation:la-blink 5s ease-in-out infinite}
+.la-eye{transform-box:view-box;transform-origin:60px 59px;transform:translateY(14px) scaleY(-1)}
 @keyframes la-blink{0%,86%,100%{transform:translateY(14px) scaleY(-1)}90.5%,93%{transform:translateY(14px) scaleY(.8)}97.5%{transform:translateY(14px) scaleY(-1.05)}}
 .la-lash{transform-box:fill-box;transform-origin:50% 0}
-.svc:hover .la-lash,.svc[aria-pressed=true] .la-lash,.card-head:hover .la-lash{animation:la-flutter .45s ease-in-out 2}
-.svc[aria-pressed=true] .la-eye,.card-head .la-eye{animation-duration:4s}
+.svc[aria-pressed=true] .la-lash,.card-head:hover .la-lash{animation:la-flutter .45s ease-in-out 2}
+/* only the chosen set moves; every other icon stays still */
+.svc[aria-pressed=true] .la-eye,.card-head .la-eye{animation:la-blink 4s ease-in-out infinite}
 @keyframes la-flutter{0%,100%{transform:none}35%{transform:rotate(-9deg)}70%{transform:rotate(6deg)}}
