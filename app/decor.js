@@ -37,8 +37,8 @@ export function Loading({ children }) {
   return <p className="note loading" role="status">{children}</p>;
 }
 
-// Lash mark used in place of the BL letters in the top bar: a lid line with lashes
-// that grow longer towards the outer corner, like the lash on the WhatsApp button.
+// Lash mark that sits over the name like an upper eyelid, as wide as the name itself,
+// so the name reads as the eye. When it blinks the lid closes down over the name.
 function taper(P0, P1, P2, w0) {
   const left = [], right = [];
   for (let j = 0; j <= 8; j++) {
@@ -54,25 +54,25 @@ function taper(P0, P1, P2, w0) {
   return 'M' + [...left, ...right.reverse()].map(([x, y]) => `${x.toFixed(2)} ${y.toFixed(2)}`).join('L') + 'Z';
 }
 
-const MARK_LID = { p0: [6, 52], c: [40, 22], p2: [84, 38] };
+const MARK_LID = { p0: [3, 40], c: [58, 4], p2: [117, 31] };
 const markOn = (t) => [0, 1].map((k) => (1 - t) ** 2 * MARK_LID.p0[k] + 2 * (1 - t) * t * MARK_LID.c[k] + t ** 2 * MARK_LID.p2[k]);
 const markTan = (t) => [0, 1].map((k) => 2 * (1 - t) * (MARK_LID.c[k] - MARK_LID.p0[k]) + 2 * t * (MARK_LID.p2[k] - MARK_LID.c[k]));
-const MARK_LASHES = Array.from({ length: 22 }, (_, i) => {
-  const t = 0.12 + (0.88 * i) / 21;
+const MARK_LASHES = Array.from({ length: 30 }, (_, i) => {
+  const t = 0.08 + (0.92 * i) / 29;
   const P0 = markOn(t), [tx, ty] = markTan(t), m = Math.hypot(tx, ty);
   const ux = tx / m, uy = ty / m, nx = uy, ny = -ux;
-  const len = 9 + 16 * t ** 1.3 + (i % 3 === 0 ? 4 : 0);
+  const len = 5 + 11 * t ** 1.3 + (i % 3 === 0 ? 3 : 0);
   const lean = 0.25 + 0.6 * t ** 2;
   const P1 = [P0[0] + nx * len * 0.7, P0[1] + ny * len * 0.7];
   const P2 = [P0[0] + nx * len * 0.75 + ux * len * lean, P0[1] + ny * len * 0.75 + uy * len * lean];
-  return taper(P0, P1, P2, 1.1 + 0.6 * t);
+  return taper(P0, P1, P2, 0.9 + 0.5 * t);
 });
 
 export function LashMark({ className = '' }) {
   return (
-    <svg className={`lash-mark ${className}`} viewBox="0 -2 104 60" aria-hidden="true">
+    <svg className={`lash-mark ${className}`} viewBox="0 -4 122 48" aria-hidden="true">
       <g className="lm-lid">
-        <path d={`M${MARK_LID.p0.join(' ')}Q${MARK_LID.c.join(' ')} ${MARK_LID.p2.join(' ')}`} fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
+        <path d={`M${MARK_LID.p0.join(' ')}Q${MARK_LID.c.join(' ')} ${MARK_LID.p2.join(' ')}`} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
         {MARK_LASHES.map((d, i) => <path key={i} d={d} fill="currentColor" />)}
       </g>
     </svg>

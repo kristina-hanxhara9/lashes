@@ -18,12 +18,15 @@ button,input,textarea{font:inherit;color:inherit}
 .nav .book{font-weight:700;color:var(--plum);min-height:44px;display:inline-flex;align-items:center}
 .logo{display:flex;flex-direction:column;align-items:center;gap:0;text-decoration:none}
 .logo b{font:500 30px 'Playfair Display',serif;color:var(--plum)}
-.lash-mark{width:62px;height:auto;margin-bottom:-2px;color:var(--plum);overflow:visible}
-/* the lash closes down over the name: the name hides from the top down, then both open again */
-.logo .lash-mark,.foot-brand .lash-mark{transform-origin:50% 100%;animation:lm-blink 7s ease-in-out infinite}
-.logo .bl-name,.foot-brand .bl-name{display:block;animation:lm-hide 7s ease-in-out infinite}
-@keyframes lm-blink{0%,88%,100%{transform:none}92%,94%{transform:translateY(13px) scaleY(.45)}97%{transform:translateY(-1px) scaleY(1.04)}}
-@keyframes lm-hide{0%,88%,100%{clip-path:inset(0 0 0 0);opacity:1}92%,94%{clip-path:inset(100% 0 0 0);opacity:0}97%{clip-path:inset(0 0 0 0);opacity:1}}
+.lash-mark{color:var(--plum);overflow:visible}
+/* the lid closes down over the name like an eye: the lashes turn downwards, the name
+   hides from the top down, then the eye opens again */
+/* the name sets the width; the lash sits on top of it, exactly as wide as the name */
+.logo,footer.foot b.foot-brand{position:relative;display:inline-block;padding-top:34px;line-height:1.4}
+.logo .lash-mark,.foot-brand .lash-mark{position:absolute;left:-6%;width:112%;bottom:calc(1.4em - 4px);height:auto;transform-origin:50% 82%;animation:lm-blink 7s ease-in-out infinite}
+.logo .bl-name,.foot-brand .bl-name{display:block;text-align:center;animation:lm-hide 7s ease-in-out infinite}
+@keyframes lm-blink{0%,89%,100%{transform:none}93%,95%{transform:translateY(15px) scaleY(-.55)}98.5%{transform:translateY(-1px) scaleY(1.04)}}
+@keyframes lm-hide{0%,89%,100%{clip-path:inset(0 0 0 0)}91%{clip-path:inset(45% 0 0 0)}93%,95%{clip-path:inset(100% 0 0 0)}98.5%{clip-path:inset(0 0 0 0)}}
 .logo span{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 
 /* hero */
@@ -202,16 +205,15 @@ footer.foot{padding-bottom:104px}
 .collage .hero-tweezers{position:absolute;right:-4%;bottom:-8%;width:34%;transform:rotate(26deg);transform-origin:70% 60%;z-index:3;filter:drop-shadow(6px 10px 12px rgba(43,26,31,.16))}
 .done-tweezers{width:110px;margin:-4px 0 2px}
 .login-tweezers{width:110px;align-self:center}
-footer.foot b.foot-brand{display:inline-flex;flex-direction:column;align-items:center;gap:0;font:500 12px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+footer.foot b.foot-brand{gap:0;font:500 12px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 18px}
-.foot-brand .lash-mark{width:54px}
 @media(max-width:640px){.collage .hero-wand{width:18%;left:2%;bottom:-6%}.collage .hero-tweezers{width:30%;right:2%;bottom:0}}
 /* keep the tilted tools from making the page scroll sideways */
 main.hero{overflow-x:clip}
 /* set drawings: lashes sway softly one after another, and flutter on the chosen set */
-/* the lid comes down from the top onto the lash tips, like the WhatsApp lash */
-.la-eye{transform-box:view-box;transform-origin:60px 88px;animation:la-blink 5s ease-in-out infinite}
-@keyframes la-blink{0%,86%,100%{transform:none}90%{transform:scaleY(.25)}93%{transform:scaleY(.3)}97%{transform:scaleY(1.04)}}
+/* set icons rest as an open eye with lashes up, then close and open, like the WhatsApp lash */
+.la-eye{transform-box:view-box;transform-origin:60px 59px;transform:translateY(14px) scaleY(-1);animation:la-blink 5s ease-in-out infinite}
+@keyframes la-blink{0%,86%,100%{transform:translateY(14px) scaleY(-1)}90.5%,93%{transform:translateY(14px) scaleY(.8)}97.5%{transform:translateY(14px) scaleY(-1.05)}}
 .la-lash{transform-box:fill-box;transform-origin:50% 0}
 .svc:hover .la-lash,.svc[aria-pressed=true] .la-lash,.card-head:hover .la-lash{animation:la-flutter .45s ease-in-out 2}
 .svc[aria-pressed=true] .la-eye,.card-head .la-eye{animation-duration:4s}
