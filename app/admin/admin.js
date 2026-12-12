@@ -16,7 +16,7 @@ const TABS = [
   ['block', 'Block time', 'Block', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5.6 5.6l12.8 12.8'],
   ['services', 'Services and prices', 'Prices', 'M3 12V4h8l10 10-8 8L3 12zM7.5 7.5h.01'],
   ['photos', 'Photos', 'Photos', 'M4 7h3l2-3h6l2 3h3v13H4V7zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'],
-  ['hours', 'Hours and deposit', 'Hours', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2'],
+  ['hours', 'Hours and settings', 'Hours', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2'],
 ];
 
 async function api(url, opts = {}) {
@@ -358,7 +358,11 @@ function Hours({ data, reload, flash }) {
         <label className="field">How many days ahead clients can book<input id="set-ahead" type="number" min="1" max="365" value={s.maxDaysAhead} onChange={(e) => setS({ ...s, maxDaysAhead: Number(e.target.value) })} /></label>
         <label className="field">Start times every (minutes)<input id="set-step" type="number" min="5" max="120" step="5" value={s.slotStepMins} onChange={(e) => setS({ ...s, slotStepMins: Number(e.target.value) })} /></label>
       </div>
-      <div><button className="btn sage" onClick={save}>Save hours and rules</button></div>
+      <h2 style={{ marginTop: 10 }}>WhatsApp</h2>
+      <div className="fields">
+        <label className="field full">WhatsApp number for the chat button on your site<input id="set-wa" type="tel" inputMode="tel" autoComplete="tel" placeholder="07700 900000" value={s.whatsapp || ''} onChange={(e) => setS({ ...s, whatsapp: e.target.value })} /><span className="note">Leave it empty to hide the button.</span></label>
+      </div>
+      <div><button className="btn sage" onClick={save}>Save hours and settings</button></div>
     </section>
   );
 }

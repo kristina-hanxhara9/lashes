@@ -4,6 +4,7 @@ import { photoVersions } from '@/lib/photos';
 import { formatGBP } from '@/lib/services';
 import { Nav, Footer } from './site';
 import Booking from './booking';
+import WhatsApp from './whatsapp';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,7 +40,8 @@ export default async function Home() {
         </div>
       </main>
       {categories.length ? <Booking categories={categories} deposit={settings.depositPence} /> : null}
-      <Footer />
+      <Footer whatsapp={settings.whatsapp} />
+      <WhatsApp number={settings.whatsapp} />
     </>
   );
 }

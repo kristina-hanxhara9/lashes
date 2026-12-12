@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { useEffect, useState } from 'react';
 import { installMock, currentCategories, getSettings } from './mock.js';
 import Booking from '../app/booking.js';
+import WhatsApp from '../app/whatsapp.js';
 import Admin from '../app/admin/admin.js';
 
 installMock();
@@ -55,7 +56,8 @@ function Home() {
         </div>
       </main>
       <Booking key={v} categories={cats} deposit={getSettings().depositPence} />
-      <footer className="wrap foot"><b>Bonita Lashes</b><span>Qualified eyelash technician · HA1, Harrow, London · Out of hours appointments available</span><a href={IG}>@bonitalashes.xo</a></footer>
+      <footer className="wrap foot"><b>Bonita Lashes</b><span>Qualified eyelash technician · HA1, Harrow, London · Out of hours appointments available</span><span className="foot-links"><a href={IG}>@bonitalashes.xo</a>{getSettings().whatsapp ? <a href={`https://wa.me/${getSettings().whatsapp}`}>WhatsApp</a> : null}</span></footer>
+      <WhatsApp number={getSettings().whatsapp} />
     </>
   );
 }

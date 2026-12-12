@@ -3,9 +3,11 @@
 import { DateTime } from 'luxon';
 import { computeSlots, TZ } from '../lib/slots.js';
 import { SEED } from '../lib/menu.js';
-import { DEFAULT_SETTINGS } from '../lib/settings-defaults.js';
+import { DEFAULT_SETTINGS, normalizeWhatsApp } from '../lib/settings-defaults.js';
 
 let settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+// Sample number from the UK range kept for drama and testing, so the preview button can be tried.
+settings.whatsapp = '447700900000';
 let services = [];
 let sort = 0;
 for (const c of SEED) for (const i of c.items) services.push({ ...i, category: c.id, desc: i.desc || '', incl: i.incl || [], policy: i.policy || '', sort: sort++, active: true });
@@ -104,7 +106,7 @@ async function api(path, method, body) {
     window.dispatchEvent(new Event('demo-services'));
     return res({ ok: true });
   }
-  if (p === '/api/admin/settings') { settings = { ...settings, ...body }; return res({ settings }); }
+  if (p === '/api/admin/settings') { const w = normalizeWhatsApp(body.whatsapp); if (w === null) return res({ error: 'Please enter the WhatsApp number as a UK mobile, for example 07700 900000, or with the country code.' }, 400); settings = { ...settings, ...body, whatsapp: w }; window.dispatchEvent(new Event('demo-services')); return res({ settings }); }
   if (p === '/api/admin/photos') return res({ error: 'Photo uploads work on the live site. This preview does not store photos.' }, 400);
   return res({ error: 'Not available in the preview.' }, 404);
 }

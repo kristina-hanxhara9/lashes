@@ -13,12 +13,15 @@ export function Nav() {
   );
 }
 
-export function Footer() {
+export function Footer({ whatsapp }) {
   return (
     <footer className="wrap foot">
       <b>Bonita Lashes</b>
       <span>Qualified eyelash technician · HA1, Harrow, London · Out of hours appointments available</span>
-      <a href={INSTAGRAM}>@bonitalashes.xo</a>
+      <span className="foot-links">
+        <a href={INSTAGRAM}>@bonitalashes.xo</a>
+        {whatsapp ? <a href={`https://wa.me/${whatsapp}`}>WhatsApp</a> : null}
+      </span>
     </footer>
   );
 }

@@ -168,3 +168,25 @@ label.btn{display:inline-flex;align-items:center;justify-content:center}
   .admin-tab .short{display:block}
   .toast{position:fixed;left:12px;right:12px;top:auto;bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+/* WhatsApp button with blinking lashes */
+.wa{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.wa-svg{width:88px;height:88px;overflow:visible;filter:drop-shadow(0 10px 16px rgba(43,26,31,.28))}
+.wa-btn{fill:#25d366;transition:fill .2s}
+.wa:hover .wa-btn,.wa:focus-visible .wa-btn{fill:#1ebe5b}
+.wa-lashes path{stroke-linejoin:round;transform-box:view-box;transform-origin:50px 50px}
+.wa-lashes .halo{fill:#fff;stroke:#fff;stroke-width:2.6}
+.wa-lashes .lash{fill:#2b1a1f}
+.wa-lashes{transform-box:view-box;transform-origin:50px 50px;animation:wa-blink 5.5s ease-in-out infinite}
+.wa:hover .wa-lashes path,.wa:focus-visible .wa-lashes path,.wa:active .wa-lashes path{animation:wa-flutter .5s ease-in-out 2}
+.wa{transition:opacity .35s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+.wa.away{opacity:0;transform:translateY(24px) scale(.7);pointer-events:none}
+.wa-ring{fill:none;stroke:#e3a7b2;stroke-width:3;transform-box:view-box;transform-origin:50px 50px;animation:wa-pulse 2.8s ease-out infinite}
+.wa-tip{position:absolute;right:82px;white-space:nowrap;background:#fff;color:var(--ink);font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px 999px 6px 999px;box-shadow:0 8px 20px rgba(43,26,31,.16);opacity:0;transform:translateX(8px);pointer-events:none;transition:opacity .25s,transform .25s}
+.wa.hello .wa-tip{animation:wa-tip 5s ease .8s 1}
+.wa:hover .wa-tip,.wa:focus-visible .wa-tip{opacity:1;transform:none}
+@keyframes wa-blink{0%,84%,100%{transform:none}87%{transform:scale(.88) translateY(3px)}90%{transform:scale(1.06)}93%{transform:scale(.9) translateY(2px)}96%{transform:scale(1.03)}}
+@keyframes wa-flutter{0%,100%{transform:none}35%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}}
+@keyframes wa-pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+@keyframes wa-tip{0%{opacity:0;transform:translateX(8px)}10%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateX(8px)}}
+footer.foot{padding-bottom:104px}
+@media(max-width:640px){.wa-svg{width:80px;height:80px}.wa-tip{right:74px;font-size:13px}}
