@@ -30,11 +30,11 @@ export default async function Home() {
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </a>
         </div>
-        <div className="collage" aria-hidden={!hero}>
+        <div className="collage">
           <svg className="wave" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C200 70 350 140 240 210 C130 280 290 340 190 400 L0 400 L0 0Z" fill="#e3a7b2" /></svg>
           <div className="panel" />
-          <div className="main">{hero ? <img src={hero} alt="Lash extensions by Bonita Lashes" /> : <div className="ph">Lash photo</div>}</div>
-          <div className="dot">{detail ? <img src={detail} alt="Close up of a lash set" /> : <div className="ph">Lash detail</div>}</div>
+          <div className="main"><img src={hero || '/images/hero.webp'} alt="Lash extensions by Bonita Lashes" /></div>
+          <div className="dot"><img src={detail || '/images/logo.webp'} alt={detail ? 'Close up of a lash set' : 'Bonita Lashes logo'} /></div>
         </div>
       </main>
       {categories.length ? <Booking categories={categories} deposit={settings.depositPence} /> : null}
