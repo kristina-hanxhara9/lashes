@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { installMock, currentCategories, getSettings } from './mock.js';
 import Booking from '../app/booking.js';
 import WhatsApp from '../app/whatsapp.js';
-import { Wand, Tweezers, LashFan } from '../app/decor.js';
+import { Wand, Tweezers, LashFan, LashMark } from '../app/decor.js';
 import Admin from '../app/admin/admin.js';
 
 installMock();
@@ -32,7 +32,7 @@ function Home() {
     <>
       <nav className="wrap nav label">
         <div className="side"><a href="#book">Services and prices</a><a href={IG}>Lash archive</a></div>
-        <a className="logo" href="#"><b>BL</b><span>Bonita Lashes</span></a>
+        <a className="logo" href="#"><LashMark /><span>Bonita Lashes</span></a>
         <div className="end"><a className="book" href="#book">Book</a></div>
       </nav>
       <main className="wrap hero">

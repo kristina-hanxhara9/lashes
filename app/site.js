@@ -1,4 +1,4 @@
-import { LashFan } from './decor';
+import { LashFan, LashMark } from './decor';
 export const INSTAGRAM = 'https://www.instagram.com/bonitalashes.xo/';
 
 export function Nav() {
@@ -8,7 +8,7 @@ export function Nav() {
         <a href="/#book">Services and prices</a>
         <a href={INSTAGRAM}>Lash archive</a>
       </div>
-      <a className="logo" href="/"><b>BL</b><span>Bonita Lashes</span></a>
+      <a className="logo" href="/"><LashMark /><span>Bonita Lashes</span></a>
       <div className="end"><a className="book" href="/#book">Book</a></div>
     </nav>
   );

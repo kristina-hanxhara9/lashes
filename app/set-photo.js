@@ -40,12 +40,12 @@ export function LashArt({ id }) {
     const ex = x + nx * L + (t - 0.5) * 10, ey = y + ny * L;
     const cx = x + nx * L * 0.55, cy = y + ny * L * 0.55 + 2;
     const w = typeof st.w === 'function' ? st.w(i) : st.w;
-    lines.push(<path key={i} d={`M${x.toFixed(1)} ${y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`} strokeWidth={w} />);
+    lines.push(<path key={i} className="la-lash" style={{ animationDelay: `${(i / st.n) * 1.2}s` }} d={`M${x.toFixed(1)} ${y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`} strokeWidth={w} />);
   }
   return (
     <svg viewBox="0 0 120 120" role="img" aria-label="Illustration of this lash style">
       <rect width="120" height="120" fill="#f3e2e5" />
-      <g fill="none" stroke="#2b1a1f" strokeLinecap="round" opacity={st.o || 1}>{lines}</g>
+      <g className="la-lashes" fill="none" stroke="#2b1a1f" strokeLinecap="round" opacity={st.o || 1}>{lines}</g>
       <path d="M22 52 Q60 80 98 52" fill="none" stroke="#2b1a1f" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
