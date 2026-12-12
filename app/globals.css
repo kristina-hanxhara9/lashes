@@ -168,25 +168,53 @@ label.btn{display:inline-flex;align-items:center;justify-content:center}
   .admin-tab .short{display:block}
   .toast{position:fixed;left:12px;right:12px;top:auto;bottom:calc(84px + env(safe-area-inset-bottom))}
 }
-/* WhatsApp button with blinking lashes */
-.wa{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.wa-svg{width:88px;height:88px;overflow:visible;filter:drop-shadow(0 10px 16px rgba(43,26,31,.28))}
-.wa-btn{fill:#25d366;transition:fill .2s}
-.wa:hover .wa-btn,.wa:focus-visible .wa-btn{fill:#1ebe5b}
-.wa-lashes path{stroke-linejoin:round;transform-box:view-box;transform-origin:50px 50px}
-.wa-lashes .halo{fill:#fff;stroke:#fff;stroke-width:2.6}
-.wa-lashes .lash{fill:#2b1a1f}
-.wa-lashes{transform-box:view-box;transform-origin:50px 50px;animation:wa-blink 5.5s ease-in-out infinite}
-.wa:hover .wa-lashes path,.wa:focus-visible .wa-lashes path,.wa:active .wa-lashes path{animation:wa-flutter .5s ease-in-out 2}
-.wa{transition:opacity .35s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+/* WhatsApp button drawn after the Bonita Lashes icon */
+.wa{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:opacity .35s,transform .35s cubic-bezier(.3,1.4,.5,1)}
 .wa.away{opacity:0;transform:translateY(24px) scale(.7);pointer-events:none}
-.wa-ring{fill:none;stroke:#e3a7b2;stroke-width:3;transform-box:view-box;transform-origin:50px 50px;animation:wa-pulse 2.8s ease-out infinite}
-.wa-tip{position:absolute;right:82px;white-space:nowrap;background:#fff;color:var(--ink);font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px 999px 6px 999px;box-shadow:0 8px 20px rgba(43,26,31,.16);opacity:0;transform:translateX(8px);pointer-events:none;transition:opacity .25s,transform .25s}
+.wa-svg{width:76px;height:76px;overflow:visible;filter:drop-shadow(0 10px 18px rgba(43,26,31,.22))}
+.wa-disc{fill:#e8ded3;transition:fill .2s}
+.wa:hover .wa-disc,.wa:focus-visible .wa-disc{fill:#efe7dd}
+.wa-lash{fill:#8f8479;transform-box:fill-box;transform-origin:0% 100%}
+.wa-lid{transform-box:view-box;transform-origin:50px 40px;animation:wa-blink 5.5s ease-in-out infinite}
+.wa:hover .wa-lash,.wa:focus-visible .wa-lash,.wa:active .wa-lash{animation:wa-flutter .45s ease-in-out 2}
+.wa-spark{transform-box:fill-box;transform-origin:center;animation:wa-twinkle 2.6s ease-in-out infinite}
+.wa-ring{fill:none;stroke:#b9ab9d;stroke-width:2;transform-box:view-box;transform-origin:50px 50px;animation:wa-pulse 3s ease-out infinite}
+.wa-tip{position:absolute;right:86px;white-space:nowrap;background:#fff;color:var(--ink);font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px 999px 6px 999px;box-shadow:0 8px 20px rgba(43,26,31,.16);opacity:0;transform:translateX(8px);pointer-events:none;transition:opacity .25s,transform .25s}
 .wa.hello .wa-tip{animation:wa-tip 5s ease .8s 1}
 .wa:hover .wa-tip,.wa:focus-visible .wa-tip{opacity:1;transform:none}
-@keyframes wa-blink{0%,84%,100%{transform:none}87%{transform:scale(.88) translateY(3px)}90%{transform:scale(1.06)}93%{transform:scale(.9) translateY(2px)}96%{transform:scale(1.03)}}
-@keyframes wa-flutter{0%,100%{transform:none}35%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}}
-@keyframes wa-pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+@keyframes wa-blink{0%,86%,100%{transform:none}90%{transform:scaleY(.2) translateY(6px)}93%{transform:scaleY(.25) translateY(5px)}97%{transform:scaleY(1.05)}}
+@keyframes wa-flutter{0%,100%{transform:none}35%{transform:rotate(-9deg)}70%{transform:rotate(6deg)}}
+@keyframes wa-twinkle{0%,100%{transform:scale(.55) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+@keyframes wa-pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.3);opacity:0}}
 @keyframes wa-tip{0%{opacity:0;transform:translateX(8px)}10%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateX(8px)}}
+@media(max-width:640px){.wa-svg{width:68px;height:68px}.wa-tip{right:78px;font-size:13px}}
 footer.foot{padding-bottom:104px}
-@media(max-width:640px){.wa-svg{width:80px;height:80px}.wa-tip{right:74px;font-size:13px}}
+/* Lash tools: tweezers with a lash fan, and a spoolie */
+.hero-spoolie{position:absolute;left:-2%;bottom:-6%;height:62%;width:auto;z-index:3;transform-origin:50% 90%;animation:sp-sway 6s ease-in-out infinite;filter:drop-shadow(4px 8px 10px rgba(43,26,31,.18))}
+.sp-brush{transform-box:fill-box;transform-origin:center}
+.hero-spoolie .sp-brush{animation:sp-twirl 3s ease-in-out infinite}
+@keyframes sp-sway{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(-14deg) translateY(-6px)}}
+@keyframes sp-twirl{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+.loading{display:flex;align-items:center;gap:10px}
+.loading .spoolie{height:34px;width:auto;flex:none;transform:rotate(-35deg)}
+.loading .spoolie .sp-brush{animation:sp-twirl .8s linear infinite}
+.booking .loading .spoolie rect,.booking .loading .spoolie circle{fill:#d9c7bd}
+.booking .loading .spoolie path,.booking .loading .spoolie .sp-brush{stroke:#d9c7bd}
+.bk-title{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
+.tweezers{width:150px;height:auto;overflow:visible}
+.bk-tweezers{width:190px}
+.booking .tw-fan path{stroke:#ead8cf}
+.booking .tw-fan path:last-child{fill:#ead8cf}
+/* tweezers glide in, set the fan down, then lift away a little */
+.reveal.tweezers .tw-tool,.reveal.tweezers .tw-fan{opacity:0}
+.reveal.tweezers.in .tw-tool,.placing .tw-tool{animation:tw-set 2.2s cubic-bezier(.3,.7,.3,1) forwards}
+.reveal.tweezers.in .tw-fan,.placing .tw-fan{animation:tw-fan 2.2s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes tw-set{0%{opacity:0;transform:translate(70px,-40px) rotate(6deg)}45%{opacity:1;transform:none}60%{transform:none}100%{opacity:.9;transform:translate(26px,-18px) rotate(-3deg)}}
+@keyframes tw-fan{0%{opacity:0;transform:translate(70px,-40px) rotate(6deg)}45%{opacity:1;transform:none}55%{transform:translateY(2px)}100%{opacity:1;transform:none}}
+.tw-tool,.tw-fan{transform-box:view-box;transform-origin:40px 104px}
+.done-tweezers{width:120px;margin:-6px 0 2px}
+.login-tweezers{width:130px;align-self:center}
+.foot-brand{display:inline-flex;align-items:center;gap:8px}
+.foot-brand .fan{width:26px;height:auto;color:#8f8479}
+@media(max-width:640px){.bk-tweezers{width:120px}.hero-spoolie{height:46%;left:12%;bottom:-4%}}
+@media(prefers-reduced-motion:reduce){.reveal.tweezers .tw-tool,.reveal.tweezers .tw-fan{opacity:1}}

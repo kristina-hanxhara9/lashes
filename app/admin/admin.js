@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { LashArt } from '../set-photo';
+import { Tweezers } from '../decor';
 
 const TZ = 'Europe/London';
 const gbp = (p) => '£' + (p / 100).toFixed(p % 100 ? 2 : 0);
@@ -89,6 +90,7 @@ function Login({ onIn }) {
         catch (x) { setErr(x.message); setBusy(false); }
       }}>
         <span className="label" style={{ color: 'var(--plum)' }}>Bonita Lashes</span>
+        <Tweezers className="placing login-tweezers" />
         <h3>Studio login</h3>
         <label className="field">Password<input id="admin-pw" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus /></label>
         {err && <p className="error" role="alert">{err}</p>}

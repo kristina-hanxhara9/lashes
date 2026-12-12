@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { installMock, currentCategories, getSettings } from './mock.js';
 import Booking from '../app/booking.js';
 import WhatsApp from '../app/whatsapp.js';
+import Reveal from '../app/reveal.js';
+import { Spoolie, LashFan } from '../app/decor.js';
 import Admin from '../app/admin/admin.js';
 
 installMock();
@@ -49,6 +51,7 @@ function Home() {
           </a>
         </div>
         <div className="collage">
+          <Spoolie className="hero-spoolie" />
           <svg className="wave" viewBox="0 0 400 400" preserveAspectRatio="none"><path d="M300 0 C200 70 350 140 240 210 C130 280 290 340 190 400 L0 400 L0 0Z" fill="#e3a7b2" /></svg>
           <div className="panel" />
           <div className="main"><img src="images/hero.webp" alt="Lash extensions by Bonita Lashes" /></div>
@@ -56,8 +59,9 @@ function Home() {
         </div>
       </main>
       <Booking key={v} categories={cats} deposit={getSettings().depositPence} />
-      <footer className="wrap foot"><b>Bonita Lashes</b><span>Qualified eyelash technician · HA1, Harrow, London · Out of hours appointments available</span><span className="foot-links"><a href={IG}>@bonitalashes.xo</a>{getSettings().whatsapp ? <a href={`https://wa.me/${getSettings().whatsapp}`}>WhatsApp</a> : null}</span></footer>
+      <footer className="wrap foot"><b className="foot-brand"><LashFan />Bonita Lashes</b><span>Qualified eyelash technician · HA1, Harrow, London · Out of hours appointments available</span><span className="foot-links"><a href={IG}>@bonitalashes.xo</a>{getSettings().whatsapp ? <a href={`https://wa.me/${getSettings().whatsapp}`}>WhatsApp</a> : null}</span></footer>
       <WhatsApp number={getSettings().whatsapp} />
+      <Reveal />
     </>
   );
 }

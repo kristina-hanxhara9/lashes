@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import SetPhoto from './set-photo';
+import { Tweezers, Loading } from './decor';
 
 const gbp = (p) => '£' + (p / 100).toFixed(p % 100 ? 2 : 0);
 const dur = (m) => {
@@ -129,7 +130,10 @@ export default function Booking({ categories, deposit }) {
     <section id="book" className="booking">
       <div className="wrap">
         <div className="bk-head">
-          <h2>Book an appointment</h2>
+          <div className="bk-title">
+            <h2>Book an appointment</h2>
+            <Tweezers className="reveal bk-tweezers" />
+          </div>
           <p>Times shown are live. Each start time already allows for the full length of your treatment. Out of hours appointments are available on request, just <a href="https://ig.me/m/bonitalashes.xo" style={{ color: '#fbeef0' }}>message us on Instagram</a>.</p>
         </div>
         <div className="tabs" role="tablist">
@@ -168,6 +172,7 @@ export default function Booking({ categories, deposit }) {
 
             {done ? (
               <div className="step" role="status">
+                <Tweezers className="placing done-tweezers" />
                 <h4>You are booked in</h4>
                 <p>Thank you, {form.name.split(' ')[0]}. Your {svc.name} is booked for {chosen ? `${dayParts(date).long} at ${chosen.time}` : 'your chosen time'}.</p>
                 <button type="button" className="btn ghost" onClick={() => { setDone(false); setSlot(''); }}>Make another booking</button>
@@ -176,7 +181,7 @@ export default function Booking({ categories, deposit }) {
               <>
                 <div className="step">
                   <h4>Choose a day</h4>
-                  {!days && <p className="note">Loading free days…</p>}
+                  {!days && <Loading>Loading free days…</Loading>}
                   {days && !days.some((d) => d.free > 0) && <p className="note">No free times for this treatment right now. Please message us on Instagram.</p>}
                   {days && days.some((d) => d.free > 0) && (
                     <div className="days">
@@ -197,7 +202,7 @@ export default function Booking({ categories, deposit }) {
                   <div className="step">
                     <h4>Choose a start time on {dayParts(date).long}</h4>
                     <p className="note">Your {svc.name} takes {dur(svc.mins)}, so only times with {dur(svc.mins)} free are shown.</p>
-                    {!slots && <p className="note">Loading times…</p>}
+                    {!slots && <Loading>Loading times…</Loading>}
                     {slots && !slots.length && <p className="note">This day has just filled up. Please choose another day.</p>}
                     {slots && slots.length > 0 && (
                       <div className="times">

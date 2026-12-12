@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { Tweezers } from '../../decor';
 
 const gbp = (p) => '£' + (p / 100).toFixed(p % 100 ? 2 : 0);
 
@@ -26,6 +27,7 @@ export default function Status({ sessionId }) {
   if (!b || b.status === 'pending') return <div className="card" role="status"><h3>Confirming your payment…</h3><p className="muted">This only takes a moment.</p></div>;
   if (b.status === 'confirmed') return (
     <div className="card" role="status">
+      <Tweezers className="placing done-tweezers" />
       <span className="label" style={{ color: 'var(--sage-d)' }}>Booking confirmed</span>
       <h3>See you soon, {b.name.split(' ')[0]}</h3>
       <div className="summary">
