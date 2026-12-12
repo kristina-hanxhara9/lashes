@@ -17,6 +17,7 @@ export function Footer() {
   return (
     <footer className="wrap foot">
       <b>Bonita Lashes</b>
+      <span>Qualified eyelash technician · HA1, Harrow, London · Out of hours appointments available</span>
       <a href={INSTAGRAM}>@bonitalashes.xo</a>
     </footer>
   );

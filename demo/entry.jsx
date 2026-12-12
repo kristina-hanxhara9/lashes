@@ -35,22 +35,27 @@ function Home() {
       </nav>
       <main className="wrap hero">
         <div className="copy">
-          <span className="label" style={{ color: 'var(--plum)' }}>Lash studio · by appointment</span>
+          <span className="label" style={{ color: 'var(--plum)' }}>Lash studio · Harrow, London</span>
           <h1>Book your<br />lashes</h1>
           <p className="lead">Full sets from {gbp(from('full'))} and infills from {gbp(from('infill'))}. Choose your treatment, pick a free time and secure it online in a minute.</p>
-          <a className="cta" href="#book">Select appointment
+          <ul className="creds">
+            <li>Qualified eyelash technician</li>
+            <li>Based in HA1, Harrow, London</li>
+            <li>Out of hours appointments available</li>
+          </ul>
+          <a className="cta" href="#book">Book an appointment
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </a>
         </div>
         <div className="collage" aria-hidden="true">
           <svg className="wave" viewBox="0 0 400 400" preserveAspectRatio="none"><path d="M300 0 C200 70 350 140 240 210 C130 280 290 340 190 400 L0 400 L0 0Z" fill="#e3a7b2" /></svg>
           <div className="panel" />
-          <div className="main"><div className="ph">Bonita's lash photo goes here</div></div>
+          <div className="main"><div className="ph">Bonita's lash photo goes here. She adds it on her studio page, under Photos.</div></div>
           <div className="dot"><div className="ph">Lash detail</div></div>
         </div>
       </main>
       <Booking key={v} categories={cats} deposit={getSettings().depositPence} />
-      <footer className="wrap foot"><b>Bonita Lashes</b><a href={IG}>@bonitalashes.xo</a></footer>
+      <footer className="wrap foot"><b>Bonita Lashes</b><span>Qualified eyelash technician · HA1, Harrow, London · Out of hours appointments available</span><a href={IG}>@bonitalashes.xo</a></footer>
     </>
   );
 }

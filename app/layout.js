@@ -2,7 +2,7 @@ import './globals.css';
 
 export const metadata = {
   title: 'Bonita Lashes | Book your lashes',
-  description: 'Book lash extensions with Bonita Lashes. Hybrid, light volume, angel, wispy, anime and Russian volume sets, infills and removals.',
+  description: 'Book lash extensions in Harrow, London (HA1) with Bonita Lashes, a qualified eyelash technician. Out of hours appointments available. Hybrid, light volume, angel, wispy, anime and Russian volume sets, infills and removals.',
 };
 
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#5c1734' };

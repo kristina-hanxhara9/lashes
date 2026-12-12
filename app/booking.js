@@ -29,6 +29,7 @@ export default function Booking({ categories, deposit }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
+  const [tried, setTried] = useState(false);
 
   const all = useMemo(() => categories.flatMap((c) => c.items), [categories]);
   const svc = all.find((s) => s.id === svcId);
@@ -80,11 +81,24 @@ export default function Booking({ categories, deposit }) {
   const setField = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const chosen = slots?.find((s) => s.start === slot);
-  const ready = chosen && form.name.trim() && form.email.trim() && form.phone.trim() && terms && (!svc.policy || policy);
+  const problems = {
+    name: form.name.trim().length < 2 ? 'Please enter your full name.' : '',
+    phone: !/^[+\d][\d\s()-]{6,19}$/.test(form.phone.trim()) ? 'Please enter a phone number we can reach you on.' : '',
+    email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) ? 'Please enter a valid email address.' : '',
+    policy: svc.policy && !policy ? 'Please confirm the mini fill policy.' : '',
+    terms: !terms ? 'Please tick to agree before booking.' : '',
+  };
+  const ready = chosen && !Object.values(problems).some(Boolean);
+  const show = (k) => (tried && problems[k] ? <span className="fielderr" id={`err-${k}`}>{problems[k]}</span> : null);
 
   async function submit(e) {
     e.preventDefault();
-    if (!ready || busy) return;
+    setTried(true);
+    if (!ready || busy) {
+      const first = ['name', 'phone', 'email'].find((k) => problems[k]);
+      if (first) document.getElementById(`bk-${first}`)?.focus();
+      return;
+    }
     setBusy(true); setError('');
     try {
       const r = await fetch('/api/bookings', {
@@ -111,8 +125,8 @@ export default function Booking({ categories, deposit }) {
     <section id="book" className="booking">
       <div className="wrap">
         <div className="bk-head">
-          <h2>Select appointment</h2>
-          <p>Times shown are live. A slot is held for you for 30 minutes while you pay.</p>
+          <h2>Book an appointment</h2>
+          <p>Times shown are live. Each start time already allows for the full length of your treatment. Out of hours appointments are available on request, just <a href="https://ig.me/m/bonitalashes.xo" style={{ color: '#fbeef0' }}>message us on Instagram</a>.</p>
         </div>
         <div className="tabs" role="tablist">
           {categories.map((c) => (
@@ -170,7 +184,8 @@ export default function Booking({ categories, deposit }) {
 
                 {date && (
                   <div className="step">
-                    <h4>Choose a time on {dayParts(date).long}</h4>
+                    <h4>Choose a start time on {dayParts(date).long}</h4>
+                    <p className="note">Your {svc.name} takes {dur(svc.mins)}, so only times with {dur(svc.mins)} free are shown.</p>
                     {!slots && <p className="note">Loading times…</p>}
                     {slots && !slots.length && <p className="note">This day has just filled up. Please choose another day.</p>}
                     {slots && slots.length > 0 && (
@@ -187,26 +202,28 @@ export default function Booking({ categories, deposit }) {
                   <div className="step">
                     <h4>Your details</h4>
                     <div className="fields">
-                      <label className="field">Full name<input id="bk-name" autoComplete="name" value={form.name} onChange={setField('name')} required /></label>
-                      <label className="field">Phone<input id="bk-phone" type="tel" autoComplete="tel" value={form.phone} onChange={setField('phone')} required /></label>
-                      <label className="field full">Email<input id="bk-email" type="email" autoComplete="email" value={form.email} onChange={setField('email')} required /></label>
-                      <label className="field full">Anything we should know<textarea id="bk-notes" value={form.notes} onChange={setField('notes')} maxLength={500} placeholder="Allergies, sensitive eyes, first time with extensions" /></label>
+                      <label className="field">Full name <span className="req">required</span><input id="bk-name" autoComplete="name" value={form.name} onChange={setField('name')} required aria-required="true" aria-invalid={tried && !!problems.name} aria-describedby="err-name" />{show('name')}</label>
+                      <label className="field">Phone <span className="req">required</span><input id="bk-phone" type="tel" autoComplete="tel" value={form.phone} onChange={setField('phone')} required aria-required="true" aria-invalid={tried && !!problems.phone} aria-describedby="err-phone" />{show('phone')}</label>
+                      <label className="field full">Email <span className="req">required</span><input id="bk-email" type="email" autoComplete="email" value={form.email} onChange={setField('email')} required aria-required="true" aria-invalid={tried && !!problems.email} aria-describedby="err-email" />{show('email')}</label>
+                      <label className="field full">Anything we should know (optional)<textarea id="bk-notes" value={form.notes} onChange={setField('notes')} maxLength={500} placeholder="Allergies, sensitive eyes, first time with extensions" /></label>
                     </div>
                     {svc.policy && (
                       <label className="check"><input type="checkbox" checked={policy} onChange={(e) => setPolicy(e.target.checked)} />My last lash appointment was within the last 10 days.</label>
                     )}
+                    {svc.policy && show('policy')}
                     <label className="check"><input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} />
                       {dep > 0
                         ? `I agree to pay a ${gbp(dep)} deposit now${svc.price > dep ? `, with ${gbp(svc.price - dep)} to pay at my appointment` : ''}.`
                         : `I agree to pay ${gbp(svc.price)} at my appointment.`}
                     </label>
+                    {show('terms')}
                     <div className="summary">
                       <div><span>{svc.name}</span><b>{gbp(svc.price)}</b></div>
                       <div><span>{dayParts(date).long}</span><span>{chosen.time}</span></div>
                       {dep > 0 && <div><span>Due today</span><b>{gbp(dep)}</b></div>}
                     </div>
                     {error && <p className="error" role="alert">{error}</p>}
-                    <button className="pay" disabled={!ready || busy}>{busy ? 'One moment…' : dep > 0 ? `Pay ${gbp(dep)} and book` : 'Confirm booking'}</button>
+                    <button className="pay" disabled={busy}>{busy ? 'One moment…' : dep > 0 ? `Pay ${gbp(dep)} and book` : 'Confirm booking'}</button>
                     <p className="note">Payments are handled securely by Stripe. You will be taken to Stripe to pay, then brought back here.</p>
                   </div>
                 )}
