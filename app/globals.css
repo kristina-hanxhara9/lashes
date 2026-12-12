@@ -19,8 +19,11 @@ button,input,textarea{font:inherit;color:inherit}
 .logo{display:flex;flex-direction:column;align-items:center;gap:0;text-decoration:none}
 .logo b{font:500 30px 'Playfair Display',serif;color:var(--plum)}
 .lash-mark{width:62px;height:auto;margin-bottom:-2px;color:var(--plum);overflow:visible}
-.lm-lid{transform-box:view-box;transform-origin:50px 40px;animation:lm-blink 7s ease-in-out infinite}
-@keyframes lm-blink{0%,90%,100%{transform:none}94%{transform:scaleY(.25) translateY(10px)}97%{transform:scaleY(1.04)}}
+/* the lash closes down over the name: the name hides from the top down, then both open again */
+.logo .lash-mark,.foot-brand .lash-mark{transform-origin:50% 100%;animation:lm-blink 7s ease-in-out infinite}
+.logo .bl-name,.foot-brand .bl-name{display:block;animation:lm-hide 7s ease-in-out infinite}
+@keyframes lm-blink{0%,88%,100%{transform:none}92%,94%{transform:translateY(13px) scaleY(.45)}97%{transform:translateY(-1px) scaleY(1.04)}}
+@keyframes lm-hide{0%,88%,100%{clip-path:inset(0 0 0 0);opacity:1}92%,94%{clip-path:inset(100% 0 0 0);opacity:0}97%{clip-path:inset(0 0 0 0);opacity:1}}
 .logo span{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 
 /* hero */
@@ -206,9 +209,10 @@ footer.foot b.foot-brand{display:inline-flex;flex-direction:column;align-items:c
 /* keep the tilted tools from making the page scroll sideways */
 main.hero{overflow-x:clip}
 /* set drawings: lashes sway softly one after another, and flutter on the chosen set */
-.la-lashes{transform-box:view-box;transform-origin:60px 60px;animation:la-blink 5s ease-in-out infinite}
-@keyframes la-blink{0%,86%,100%{transform:none}90%{transform:scaleY(.2)}93%{transform:scaleY(.25)}97%{transform:scaleY(1.06)}}
+/* the lid comes down from the top onto the lash tips, like the WhatsApp lash */
+.la-eye{transform-box:view-box;transform-origin:60px 88px;animation:la-blink 5s ease-in-out infinite}
+@keyframes la-blink{0%,86%,100%{transform:none}90%{transform:scaleY(.25)}93%{transform:scaleY(.3)}97%{transform:scaleY(1.04)}}
 .la-lash{transform-box:fill-box;transform-origin:50% 0}
 .svc:hover .la-lash,.svc[aria-pressed=true] .la-lash,.card-head:hover .la-lash{animation:la-flutter .45s ease-in-out 2}
-.svc[aria-pressed=true] .la-lashes,.card-head .la-lashes{animation-duration:4s}
+.svc[aria-pressed=true] .la-eye,.card-head .la-eye{animation-duration:4s}
 @keyframes la-flutter{0%,100%{transform:none}35%{transform:rotate(-9deg)}70%{transform:rotate(6deg)}}

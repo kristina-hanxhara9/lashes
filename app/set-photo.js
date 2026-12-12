@@ -47,8 +47,10 @@ export function LashArt({ id }) {
   return (
     <svg viewBox="0 0 120 120" role="img" aria-label="Illustration of this lash style">
       <rect width="120" height="120" fill="#f3e2e5" />
-      <g className="la-lashes" style={{ animationDelay: `${delay}s` }} fill="none" stroke="#2b1a1f" strokeLinecap="round" opacity={st.o || 1}>{lines}</g>
-      <path d="M22 52 Q60 80 98 52" fill="none" stroke="#2b1a1f" strokeWidth="2" strokeLinecap="round" />
+      <g className="la-eye" style={{ animationDelay: `${delay}s` }}>
+        <g fill="none" stroke="#2b1a1f" strokeLinecap="round" opacity={st.o || 1}>{lines}</g>
+        <path d="M22 52 Q60 80 98 52" fill="none" stroke="#2b1a1f" strokeWidth="2" strokeLinecap="round" />
+      </g>
     </svg>
   );
 }

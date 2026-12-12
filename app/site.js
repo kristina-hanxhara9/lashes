@@ -8,7 +8,7 @@ export function Nav() {
         <a href="/#book">Services and prices</a>
         <a href={INSTAGRAM}>Lash archive</a>
       </div>
-      <a className="logo" href="/"><LashMark /><span>Bonita Lashes</span></a>
+      <a className="logo" href="/"><LashMark /><span className="bl-name">Bonita Lashes</span></a>
       <div className="end"><a className="book" href="/#book">Book</a></div>
     </nav>
   );
@@ -17,7 +17,7 @@ export function Nav() {
 export function Footer({ whatsapp }) {
   return (
     <footer className="wrap foot">
-      <b className="foot-brand"><LashMark />Bonita Lashes</b>
+      <b className="foot-brand"><LashMark /><span className="bl-name">Bonita Lashes</span></b>
       <span>Qualified eyelash technician · HA1, Harrow, London · Out of hours appointments available</span>
       <span className="foot-links">
         <a href={INSTAGRAM}>@bonitalashes.xo</a>

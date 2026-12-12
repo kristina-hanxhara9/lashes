@@ -32,7 +32,7 @@ function Home() {
     <>
       <nav className="wrap nav label">
         <div className="side"><a href="#book">Services and prices</a><a href={IG}>Lash archive</a></div>
-        <a className="logo" href="#"><LashMark /><span>Bonita Lashes</span></a>
+        <a className="logo" href="#"><LashMark /><span className="bl-name">Bonita Lashes</span></a>
         <div className="end"><a className="book" href="#book">Book</a></div>
       </nav>
       <main className="wrap hero">
@@ -59,7 +59,7 @@ function Home() {
         </div>
       </main>
       <Booking key={v} categories={cats} deposit={getSettings().depositPence} />
-      <footer className="wrap foot"><b className="foot-brand"><LashMark />Bonita Lashes</b><span>Qualified eyelash technician · HA1, Harrow, London · Out of hours appointments available</span><span className="foot-links"><a href={IG}>@bonitalashes.xo</a>{getSettings().whatsapp ? <a href={`https://wa.me/${getSettings().whatsapp}`}>WhatsApp</a> : null}</span></footer>
+      <footer className="wrap foot"><b className="foot-brand"><LashMark /><span className="bl-name">Bonita Lashes</span></b><span>Qualified eyelash technician · HA1, Harrow, London · Out of hours appointments available</span><span className="foot-links"><a href={IG}>@bonitalashes.xo</a>{getSettings().whatsapp ? <a href={`https://wa.me/${getSettings().whatsapp}`}>WhatsApp</a> : null}</span></footer>
       <WhatsApp number={getSettings().whatsapp} />
     </>
   );
