@@ -5,8 +5,7 @@ import { formatGBP } from '@/lib/services';
 import { Nav, Footer } from './site';
 import Booking from './booking';
 import WhatsApp from './whatsapp';
-import Reveal from './reveal';
-import { Spoolie } from './decor';
+import { Wand, Tweezers } from './decor';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,7 +34,8 @@ export default async function Home() {
           </a>
         </div>
         <div className="collage">
-          <Spoolie className="hero-spoolie" />
+          <Wand className="hero-wand" />
+          <Tweezers className="hero-tweezers" />
           <svg className="wave" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 C200 70 350 140 240 210 C130 280 290 340 190 400 L0 400 L0 0Z" fill="#e3a7b2" /></svg>
           <div className="panel" />
           <div className="main"><img src={hero || '/images/hero.webp'} alt="Lash extensions by Bonita Lashes" /></div>
@@ -45,7 +45,6 @@ export default async function Home() {
       {categories.length ? <Booking categories={categories} deposit={settings.depositPence} /> : null}
       <Footer whatsapp={settings.whatsapp} />
       <WhatsApp number={settings.whatsapp} />
-      <Reveal />
     </>
   );
 }

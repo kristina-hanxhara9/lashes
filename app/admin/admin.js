@@ -90,7 +90,7 @@ function Login({ onIn }) {
         catch (x) { setErr(x.message); setBusy(false); }
       }}>
         <span className="label" style={{ color: 'var(--plum)' }}>Bonita Lashes</span>
-        <Tweezers className="placing login-tweezers" />
+        <Tweezers className="login-tweezers" />
         <h3>Studio login</h3>
         <label className="field">Password<input id="admin-pw" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus /></label>
         {err && <p className="error" role="alert">{err}</p>}
