@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { computeSlots } from '../lib/availability.js';
+import { computeSlots } from '../lib/slots.js';
 import { DEFAULT_SETTINGS, validateSettings } from '../lib/settings.js';
 import { toE164 } from '../lib/notify.js';
 import { makeToken, verifyToken } from '../lib/auth.js';

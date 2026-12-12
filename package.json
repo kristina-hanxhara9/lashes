@@ -6,7 +6,8 @@
     "build": "next build",
     "start": "next start",
     "db:setup": "node scripts/setup-db.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "demo:build": "esbuild demo/entry.jsx --bundle --minify --format=iife --jsx=automatic --loader:.js=jsx --define:process.env.NODE_ENV='\"production\"' --outfile=demo/dist/app.js && cp app/globals.css demo/dist/styles.css && cp demo/public/index.html demo/dist/index.html"
   },
   "engines": {
     "node": ">=20"
@@ -18,5 +19,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "stripe": "^23.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
