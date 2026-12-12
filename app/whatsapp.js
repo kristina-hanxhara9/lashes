@@ -9,7 +9,7 @@ const GLYPH = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.14
 
 // Lash line in the style of the Bonita Lashes icon: a lid curve over the WhatsApp sign,
 // with tapered lashes that grow longer and curl towards the outer corner on the right.
-const LID = { p0: [16, 48], c: [44, 11], p2: [79, 36] };
+const LID = { p0: [17, 46], c: [46, 18], p2: [76, 32] };
 const on = (t) => [0, 1].map((k) => (1 - t) ** 2 * LID.p0[k] + 2 * (1 - t) * t * LID.c[k] + t ** 2 * LID.p2[k]);
 const tan = (t) => [0, 1].map((k) => 2 * (1 - t) * (LID.c[k] - LID.p0[k]) + 2 * t * (LID.p2[k] - LID.c[k]));
 
@@ -33,11 +33,11 @@ const LASHES = Array.from({ length: 26 }, (_, i) => {
   const P0 = on(t), [tx, ty] = tan(t), m = Math.hypot(tx, ty);
   const ux = tx / m, uy = ty / m; // along the lid, left to right
   const nx = uy, ny = -ux; // away from the eye
-  const len = 4.5 + 9 * t ** 1.4 + (i % 3 === 0 ? 2.5 : 0); // longer to the right, with a few longer spikes
-  const lean = 0.3 + 0.9 * t ** 2; // the outer corner lashes sweep out and down
+  const len = 6 + 11 * t ** 1.4 + (i % 3 === 0 ? 3 : 0); // longer to the right, with a few longer spikes
+  const lean = 0.3 + 0.55 * t ** 2; // the outer corner lashes sweep out and down
   const P1 = [P0[0] + nx * len * 0.7, P0[1] + ny * len * 0.7];
   const P2 = [P0[0] + nx * len * 0.75 + ux * len * lean, P0[1] + ny * len * 0.75 + uy * len * lean];
-  return taper(P0, P1, P2, 0.75 + 0.45 * t);
+  return taper(P0, P1, P2, 0.9 + 0.5 * t);
 });
 
 export default function WhatsApp({ number, message = 'Hi Bonita, I would like to ask about a lash appointment.' }) {
@@ -65,12 +65,12 @@ export default function WhatsApp({ number, message = 'Hi Bonita, I would like to
         <circle className="wa-ring" cx="50" cy="50" r="46" />
         <circle className="wa-disc" cx="50" cy="50" r="48" />
         <circle cx="50" cy="50" r="44.5" fill="none" stroke="#dfe6d8" strokeWidth="1.2" strokeOpacity=".7" />
-        <g transform="translate(33.5 44) scale(1.38)"><path d={GLYPH} fill="#fff" /></g>
+        <g transform="translate(29 36) scale(1.75)"><path d={GLYPH} fill="#fff" /></g>
         <g className="wa-lid">
-          <path d={`M${LID.p0.join(' ')}Q${LID.c.join(' ')} ${LID.p2.join(' ')}`} fill="none" stroke="#2b1a1f" strokeWidth="2.4" strokeLinecap="round" />
+          <path d={`M${LID.p0.join(' ')}Q${LID.c.join(' ')} ${LID.p2.join(' ')}`} fill="none" stroke="#2b1a1f" strokeWidth="2.8" strokeLinecap="round" />
           {LASHES.map((d, i) => <path key={i} className="wa-lash" d={d} style={{ animationDelay: `${i * 25}ms` }} />)}
         </g>
-        <path className="wa-spark" d="M84 13 L85.3 17 L89.3 18.3 L85.3 19.6 L84 23.6 L82.7 19.6 L78.7 18.3 L82.7 17Z" fill="#fff" />
+        <path className="wa-spark" d="M83 9 L84.3 13 L88.3 14.3 L84.3 15.6 L83 19.6 L81.7 15.6 L77.7 14.3 L81.7 13Z" fill="#fff" />
       </svg>
     </a>
   );
