@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
+import { LashArt } from '../set-photo';
 
 const TZ = 'Europe/London';
 const gbp = (p) => '£' + (p / 100).toFixed(p % 100 ? 2 : 0);
@@ -9,7 +10,14 @@ const hm = (iso) => fmt(iso, { hour: '2-digit', minute: '2-digit' });
 const todayISO = () => new Date().toLocaleDateString('en-CA', { timeZone: TZ });
 const DAYS = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const CATS = { full: 'Full sets', infill: 'Infills', other: 'Mini fill and removal' };
-const TABS = [['bookings', 'Bookings'], ['block', 'Block time'], ['services', 'Services and prices'], ['photos', 'Photos'], ['hours', 'Hours and deposit']];
+// [id, full name, short name for the phone bar, icon path]
+const TABS = [
+  ['bookings', 'Bookings', 'Bookings', 'M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z'],
+  ['block', 'Block time', 'Block', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5.6 5.6l12.8 12.8'],
+  ['services', 'Services and prices', 'Prices', 'M3 12V4h8l10 10-8 8L3 12zM7.5 7.5h.01'],
+  ['photos', 'Photos', 'Photos', 'M4 7h3l2-3h6l2 3h3v13H4V7zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'],
+  ['hours', 'Hours and deposit', 'Hours', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2'],
+];
 
 async function api(url, opts = {}) {
   const r = await fetch(url, { cache: 'no-store', ...opts, headers: { 'content-type': 'application/json', ...(opts.headers || {}) } });
@@ -51,12 +59,15 @@ export default function Admin() {
         </div>
       </div>
       {!data.stripe && <p className="policy">Stripe is not connected yet, so clients cannot pay online. Add the Stripe keys to switch on payments.</p>}
-      <div className="tabs" role="tablist" style={{ marginBottom: 0 }}>
-        {TABS.map(([id, name]) => (
-          <button key={id} role="tab" className="tab admin-tab" aria-selected={tab === id} onClick={() => setTab(id)}>{name}</button>
+      <nav className="tabs admin-tabs" role="tablist" aria-label="Studio sections">
+        {TABS.map(([id, name, short, icon]) => (
+          <button key={id} role="tab" className="tab admin-tab" aria-selected={tab === id} aria-label={name} onClick={() => { setTab(id); window.scrollTo({ top: 0 }); }}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <span className="long">{name}</span><span className="short">{short}</span>
+          </button>
         ))}
-      </div>
-      {msg && <p className="summary" role="status">{msg}</p>}
+      </nav>
+      {msg && <p className="summary toast" role="status">{msg}</p>}
       {tab === 'bookings' && <Bookings data={data} reload={load} flash={flash} />}
       {tab === 'block' && <Blocks data={data} reload={load} flash={flash} />}
       {tab === 'services' && <Services flash={flash} />}
@@ -105,8 +116,8 @@ function Bookings({ data, reload, flash }) {
       <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
         <h2>{confirmed.length} upcoming {confirmed.length === 1 ? 'booking' : 'bookings'}</h2>
         <div className="tabs" style={{ margin: 0 }}>
-          <button className="tab admin-tab" aria-selected={show === 'upcoming'} onClick={() => setShow('upcoming')}>Upcoming</button>
-          <button className="tab admin-tab" aria-selected={show === 'cancelled'} onClick={() => setShow('cancelled')}>Cancelled</button>
+          <button className="tab admin-filter" aria-selected={show === 'upcoming'} onClick={() => setShow('upcoming')}>Upcoming</button>
+          <button className="tab admin-filter" aria-selected={show === 'cancelled'} onClick={() => setShow('cancelled')}>Cancelled</button>
         </div>
       </div>
       <p className="note">This list refreshes by itself every 20 seconds.</p>
@@ -250,12 +261,14 @@ async function shrink(file, max = 1800) {
 function Photos({ flash }) {
   const [v, setV] = useState(Date.now());
   const [busy, setBusy] = useState('');
-  const slots = [['hero', 'Main photo', 'The large framed photo at the top of the site.'], ['detail', 'Round detail photo', 'The small round photo beside it.']];
+  const [sets, setSets] = useState([]);
+  useEffect(() => { api('/api/admin/services').then((r) => setSets(r.services.filter((x) => x.active))).catch((e) => flash(e.message)); }, [flash]);
+  const slots = [['hero', 'Main photo', 'The large framed photo at the top of the site.'], ['detail', 'Round photo', 'The small round photo beside it.']];
   const upload = async (slot, file) => {
     if (!file) return;
     setBusy(slot);
     try {
-      const blob = await shrink(file);
+      const blob = await shrink(file, slot.startsWith('set-') ? 900 : 1800);
       const r = await fetch(`/api/admin/photos?slot=${slot}`, { method: 'POST', body: blob, headers: { 'content-type': 'image/jpeg' } });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || 'Upload failed.');
@@ -264,24 +277,39 @@ function Photos({ flash }) {
     setBusy('');
   };
   const remove = async (slot) => { try { await api(`/api/admin/photos?slot=${slot}`, { method: 'DELETE' }); flash('Photo removed.'); setV(Date.now()); } catch (e) { flash(e.message); } };
+  const pick = (slot, label) => (
+    <label className="btn sage">
+      {busy === slot ? 'Uploading…' : label}
+      <input type="file" accept="image/*" hidden onChange={(e) => { upload(slot, e.target.files[0]); e.target.value = ''; }} />
+    </label>
+  );
+  const hideBroken = { onError: (e) => { e.currentTarget.style.visibility = 'hidden'; }, onLoad: (e) => { e.currentTarget.style.visibility = 'visible'; } };
   return (
     <section className="panel">
       <h2>Photos</h2>
-      <p className="muted">Choose a photo from your phone or computer. It is resized and goes live straight away.</p>
+      <p className="muted">Choose a photo from your phone or take one. It is resized and goes live straight away.</p>
       <div className="fields">
         {slots.map(([slot, name, hint]) => (
           <div key={slot} className="item" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
-            <b>{name}</b><span className="note">{hint}</span>
-            <img src={`/api/photos/${slot}?t=${v}`} alt="" style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover', borderRadius: 12, background: 'var(--blush)' }} onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} onLoad={(e) => { e.currentTarget.style.visibility = 'visible'; }} />
-            <div className="row">
-              <label className="btn sage" style={{ display: 'inline-flex', alignItems: 'center' }}>
-                {busy === slot ? 'Uploading…' : 'Choose photo'}
-                <input type="file" accept="image/*" hidden onChange={(e) => upload(slot, e.target.files[0])} />
-              </label>
-              <button className="btn ghost" onClick={() => remove(slot)}>Remove</button>
-            </div>
+            <b>{name}</b><span className="note">{hint} If you remove it, the original photo comes back.</span>
+            <img src={`/api/photos/${slot}?t=${v}`} alt="" style={{ width: '100%', maxWidth: 360, aspectRatio: slot === 'detail' ? '1' : '4/5', objectFit: 'cover', objectPosition: '50% 40%', borderRadius: slot === 'detail' ? '50%' : 16, background: 'var(--blush)', alignSelf: 'center' }} onError={(e) => { const d = slot === 'hero' ? 'images/hero.webp' : 'images/logo.webp'; if (!e.currentTarget.src.endsWith(d)) e.currentTarget.src = d; }} />
+            <div className="row">{pick(slot, 'Choose photo')}<button className="btn ghost" onClick={() => remove(slot)}>Remove</button></div>
           </div>
         ))}
+      </div>
+      <h2 style={{ marginTop: 28 }}>Set photos</h2>
+      <p className="muted">Each set shows a round photo when a client taps it. Use a close up of that lash style. Sets without a photo show a drawing of the style.</p>
+      <div className="set-rows">
+        {sets.map((x) => {
+          const slot = `set-${x.id}`;
+          return (
+            <div key={x.id} className="set-row">
+              <div className="thumb"><LashArt id={x.id} /><img src={`/api/photos/${slot}?t=${v}`} alt="" {...hideBroken} /></div>
+              <b>{x.name}</b>
+              <div className="row">{pick(slot, 'Photo')}<button className="btn ghost" onClick={() => remove(slot)}>Remove</button></div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

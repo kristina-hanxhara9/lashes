@@ -8,7 +8,8 @@ import Booking from './booking';
 export const dynamic = 'force-dynamic';
 
 export default async function Home() {
-  const [settings, categories, photos] = await Promise.all([getSettings(), getCategories(), photoVersions()]);
+  const [settings, cats, photos] = await Promise.all([getSettings(), getCategories(), photoVersions()]);
+  const categories = cats.map((c) => ({ ...c, items: c.items.map((s) => { const v = photos[`set-${s.id}`]; return { ...s, photo: v ? `/api/photos/set-${s.id}?v=${v}` : null }; }) }));
   const hero = photos.hero ? `/api/photos/hero?v=${photos.hero}` : null;
   const detail = photos.detail ? `/api/photos/detail?v=${photos.detail}` : null;
   const from = (cat) => { const p = categories.find((c) => c.id === cat)?.items.map((i) => i.price); return p?.length ? Math.min(...p) : null; };

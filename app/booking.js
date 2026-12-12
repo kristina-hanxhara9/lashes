@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useMemo, useState, useCallback } from 'react';
+import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
+import SetPhoto from './set-photo';
 
 const gbp = (p) => '£' + (p / 100).toFixed(p % 100 ? 2 : 0);
 const dur = (m) => {
@@ -76,6 +77,9 @@ export default function Booking({ categories, deposit }) {
     }
   }, [days, date]);
 
+  const cardRef = useRef(null);
+  // On a phone the details card sits under the list, so bring it into view after a tap.
+  const showCard = () => requestAnimationFrame(() => { const el = cardRef.current; if (el && el.getBoundingClientRect().top > window.innerHeight * 0.5) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   const pickService = (id) => { setSvcId(id); setSlot(''); setDate(''); setError(''); setPolicy(false); };
   const pickCat = (c) => { setCat(c.id); pickService(c.items[0].id); };
   const setField = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -136,16 +140,23 @@ export default function Booking({ categories, deposit }) {
         <div className="bk-grid">
           <div className="svc-list">
             {items.map((s) => (
-              <button key={s.id} className="svc" aria-pressed={s.id === svcId} onClick={() => pickService(s.id)}>
+              <button key={s.id} className="svc" aria-pressed={s.id === svcId} onClick={() => { pickService(s.id); showCard(); }}>
+                <SetPhoto svc={s} />
                 <span className="n"><b>{s.name}</b><span>{dur(s.mins)}</span></span>
                 <span className="p">{gbp(s.price)}</span>
               </button>
             ))}
           </div>
 
-          <form className="card" onSubmit={submit} noValidate>
-            <div className="card-top"><h3>{svc.name}</h3><span className="price">{gbp(svc.price)}</span></div>
-            <span className="label muted">{dur(svc.mins)}</span>
+          <form className="card" onSubmit={submit} noValidate ref={cardRef}>
+            <div className="card-head">
+              <SetPhoto key={svc.id} svc={svc} />
+              <div>
+                <h3>{svc.name}</h3>
+                <span className="price">{gbp(svc.price)}</span>
+                <span className="label muted" style={{ display: 'block' }}>{dur(svc.mins)}</span>
+              </div>
+            </div>
             {svc.desc && <p style={{ color: '#4a363c' }}>{svc.desc}</p>}
             {svc.policy && <p className="policy">{svc.policy}</p>}
             {svc.incl && (

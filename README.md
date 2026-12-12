@@ -25,7 +25,7 @@ so changing a price in `/admin` is all Bonita needs to do.
    `checkout.session.completed`, `checkout.session.expired`, `checkout.session.async_payment_succeeded` and
    `checkout.session.async_payment_failed`. Copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
 4. **Resend**: add and verify the domain, create an API key for `RESEND_API_KEY`, and set `EMAIL_FROM` to an address on that domain.
-   Set `OWNER_EMAIL` to where Bonita wants new booking alerts.
+   Set `OWNER_EMAIL` to where Bonita wants new booking alerts. For more than one inbox, separate them with commas, for example `bonita@example.com,bookings@example.com`.
 5. **Domain**: point it at Netlify and set `SITE_URL` to it.
 6. **Texts (optional)**: add `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` and `TWILIO_FROM`. Without them, texts are skipped.
 7. Set `CRON_SECRET` to a long random string. The reminder job in `netlify/functions/reminders.mjs` uses it.
